@@ -35,6 +35,7 @@ async function geocode(address: string, city?: string) {
 const json = (v: unknown) => JSON.stringify(v, null, 1);
 
 export const amapGeocode = betaZodTool({
+  eager_input_streaming: true,
   name: "amap_geocode",
   description:
     "Amap: преобразовать адрес или название места в координаты (lng,lat), adcode и полный адрес. " +
@@ -47,10 +48,11 @@ export const amapGeocode = betaZodTool({
 });
 
 export const amapSearchPoi = betaZodTool({
+  eager_input_streaming: true,
   name: "amap_search_poi",
   description:
     "Amap: поиск мест (рестораны, отели, музеи, станции метро и т.д.) по ключевому слову в городе " +
-    "или рядом с точкой. Возвращает название, адрес, координаты, телефон, рейтинг и цену, если есть.",
+    "или рядом с точкой. Возвращает название, адрес, координаты, телефон, рейтинг Amap, средний чек, теги и до 3 фото.",
   inputSchema: z.object({
     keywords: z.string().describe("Что искать, лучше по-китайски: 火锅, 咖啡, 酒店, 地铁站"),
     city: z.string().optional().describe("Город, например 成都"),
@@ -59,7 +61,7 @@ export const amapSearchPoi = betaZodTool({
     limit: z.number().int().min(1).max(25).optional(),
   }),
   run: async ({ keywords, city, near, radius_m, limit }) => {
-    const common = { page_size: String(limit ?? 10), show_fields: "business" };
+    const common = { page_size: String(limit ?? 10), show_fields: "business,photos" };
     const data = near
       ? await amap("/v5/place/around", {
           keywords,
@@ -79,12 +81,15 @@ export const amapSearchPoi = betaZodTool({
         rating: p.business?.rating,
         avg_cost_cny: p.business?.cost,
         open_hours: p.business?.opentime_today,
+        tags: p.business?.tag || p.business?.keytag,
+        photos: (p.photos ?? []).slice(0, 3).map((ph: any) => ph.url).filter(Boolean),
       })),
     );
   },
 });
 
 export const amapWeather = betaZodTool({
+  eager_input_streaming: true,
   name: "amap_weather",
   description: "Amap: текущая погода и прогноз на 3–4 дня для города Китая.",
   inputSchema: z.object({
@@ -99,6 +104,7 @@ export const amapWeather = betaZodTool({
 });
 
 export const amapRoute = betaZodTool({
+  eager_input_streaming: true,
   name: "amap_route",
   description:
     "Amap: построить маршрут между двумя точками (адрес или 'lng,lat'): пешком, на машине, " +

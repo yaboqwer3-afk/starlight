@@ -184,6 +184,7 @@ const NO_DATA =
   "Файл придёт на почту (архив с паролем); распакованный CSV/XLSX нужно положить в папку data/.";
 
 export const statementsFiles = betaZodTool({
+  eager_input_streaming: true,
   name: "statements_files",
   description: "Показать, какие выписки Alipay/WeChat Pay загружены из папки data/, сколько в них операций и за какой период.",
   inputSchema: z.object({}),
@@ -199,6 +200,7 @@ export const statementsFiles = betaZodTool({
 });
 
 export const statementsQuery = betaZodTool({
+  eager_input_streaming: true,
   name: "statements_query",
   description:
     "Найти операции в выписках Alipay и WeChat Pay по фильтрам (источник, даты, сумма, ключевое слово). " +
@@ -216,6 +218,7 @@ export const statementsQuery = betaZodTool({
 });
 
 export const statementsSummary = betaZodTool({
+  eager_input_streaming: true,
   name: "statements_summary",
   description:
     "Сводка по выпискам Alipay/WeChat Pay: сгруппировать суммы по категории, контрагенту, месяцу, дню, источнику или способу оплаты. " +

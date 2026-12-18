@@ -1,21 +1,25 @@
 {
   "name": "china-travel-agent",
   "version": "1.0.0",
-  "description": "AI-агент: Amap, Trip.com, Alipay, WeChat Pay",
+  "description": "AI-гид по Китаю для телефона: Amap, отзывы Trip.com/Dianping, Alipay, WeChat Pay",
   "scripts": {
     "start": "tsx src/index.ts",
+    "server": "tsx src/server.ts",
     "typecheck": "tsc"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",
     "exceljs": "^4.4.0",
+    "tsx": "^4.23.16",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   },
   "private": true,
-  "type": "module"
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
 }

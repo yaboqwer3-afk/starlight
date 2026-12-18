@@ -1,0 +1,19 @@
+# Разворачивание гида на Render: https://dashboard.render.com → New → Blueprint → этот репозиторий.
+services:
+  - type: web
+    name: china-guide
+    runtime: node
+    rootDir: agent
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm run server
+    healthCheckPath: /manifest.webmanifest
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: AMAP_KEY
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
