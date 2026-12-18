@@ -1,0 +1,21 @@
+{
+  "name": "china-travel-agent",
+  "version": "1.0.0",
+  "description": "AI-агент: Amap, Trip.com, Alipay, WeChat Pay",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "exceljs": "^4.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "private": true,
+  "type": "module"
+}
